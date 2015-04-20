@@ -32,18 +32,19 @@ The Cloudlet Android Library provides an Android-specific way of performing the 
 The main class for a cloudlet-ready app is the `FindCloudletAndStartService` class. This class extends AsyncTask, so it is very easy to use. In addition to the FindCloudletAndStartService class, you will also need to pass in an implementation of the CloudletCallback interface, to handle whatever results the task finds. The other parameters are the name of the service being searched, and the ranking method used to select a Cloudlet if several are available. An example of this is shown below:
 
     `new FindCloudletAndStartService(this, "edu.cmu.sei.ams.face_rec_service_opencv", new CpuBasedRanker(), new     CloudletCallback<ServiceVM>()
-{
-    @Override
-    public void handle(ServiceVM result)
     {
-        /**
-         * Use the ServiceVM. The result variable with contain both the IP and port of the required service.
-         * Note: The ServiceVM may be null for the following reasons:
-         *      1. A cloudlet with the requested service could not be found
-         *      2. The service failed to start
-         */
-    }
-}).execute();
+        @Override
+        public void handle(ServiceVM result)
+        {
+            /**
+             * Use the ServiceVM. The result variable with contain both the IP and port of the required service.
+             * Note: The ServiceVM may be null for the following reasons:
+             *      1. A cloudlet with the requested service could not be found
+             *      2. The service failed to start
+             */
+        }
+    }).execute();
+
 3. Allowing Cloudlet-Ready Apps to Start from Cloudlet Client
 Cloudlet Client is a standalone program that is able to monitor cloudlets, get information from them, and start Cloudlet-Ready apps. In order to successfully start an App, the App has to be configured to handle intents properly. This section explains the requirements for configuring a Cloudlet-Ready App to be started from Cloudlet Client.
 Cloudlet Client communicates with a Cloudlet-Ready App by sending an Intent with information about the server associated with that app, and letting the Android OS start the Cloudlet-Ready App that has registered for that particular Intent. From the point of view of the Cloudlet-Ready App, the only modifications required is that it has to be able to handle a particular Intent defined for that app only, and receive information from it.
