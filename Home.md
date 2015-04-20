@@ -17,7 +17,7 @@ A Cloudlet-Ready app is an application that is able to use a service running on 
 
 1. By using the library to explicitly look for a service on a nearby Cloudlet, and obtain an IP and port to connect to.
 
-2. By using the library to handle an intent from the Cloudlet Client, which will contain the IP and port to connect to. The Cloudlet Client is an app that can be used to monitor Cloudlets, start services, and start Cloudlet-Ready Apps with the Service information they need.
+2. By using the library to handle an intent from the [Cloudlet Client](https://github.com/SEI-AMS/cloudlet-client/wiki), which will contain the IP and port to connect to. The Cloudlet Client is an app that can be used to monitor Cloudlets, start services, and start Cloudlet-Ready Apps with the Service information they need.
 
 It is recommended that Cloudlet-Ready Apps do both things above, so that it can use a cloudlet whether it is started by itself or whether it is started from a Cloudlet Client. 
 
