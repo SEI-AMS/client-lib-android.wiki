@@ -31,7 +31,8 @@ The Cloudlet Android Library provides an Android-specific way of performing the 
 
 The main class for a cloudlet-ready app is the `FindCloudletAndStartService` class. This class extends AsyncTask, so it is very easy to use. In addition to the FindCloudletAndStartService class, you will also need to pass in an implementation of the CloudletCallback interface, to handle whatever results the task finds. The other parameters are the name of the service being searched, and the ranking method used to select a Cloudlet if several are available. An example of this is shown below:
 
-    `new FindCloudletAndStartService(this, "edu.cmu.sei.ams.face_rec_service_opencv", new CpuBasedRanker(), new     CloudletCallback<ServiceVM>()
+    `new FindCloudletAndStartService(this, "edu.cmu.sei.ams.face_rec_service_opencv", 
+        new CpuBasedRanker(), new CloudletCallback<ServiceVM>()
     {
         @Override
         public void handle(ServiceVM result)
