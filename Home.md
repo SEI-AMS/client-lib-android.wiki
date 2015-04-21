@@ -40,7 +40,7 @@ The main class for a cloudlet-ready app is the `FindCloudletAndStartService` cla
     }).execute();
 
 # Example
-The following is a simple example of a method `findService` that could be called by a cloudlet-ready app from its `onResume` method on some specific activity to handle both finding cloudlets and managing cloudlet intents.
+The following is a simple example of a method `findService` that could be called by a cloudlet-ready app from its `onCreate` method on some specific activity to handle finding cloudlets.
  
     class SphinxAndroidClientActivity extends Activity {
      
