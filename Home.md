@@ -49,10 +49,13 @@ The main class for a cloudlet-ready app is the `FindCloudletAndStartService` cla
 
 # Allowing Cloudlet-Ready Apps to Start from Cloudlet Client
 
-Cloudlet Client is a standalone program that is able to monitor cloudlets, get information from them, and start Cloudlet-Ready apps. In order to successfully start an App, the App has to be configured to handle intents properly. This section explains the requirements for configuring a Cloudlet-Ready App to be started from Cloudlet Client.
-Cloudlet Client communicates with a Cloudlet-Ready App by sending an Intent with information about the server associated with that app, and letting the Android OS start the Cloudlet-Ready App that has registered for that particular Intent. From the point of view of the Cloudlet-Ready App, the only modifications required is that it has to be able to handle a particular Intent defined for that app only, and receive information from it.
+Cloudlet Client is a standalone program that is able to monitor cloudlets, get information from them, and start cloudlet-ready apps. In order to successfully start an app from the Cloudlet Client, the app has to be configured to handle intents properly.
+
+Cloudlet Client communicates with a cloudlet-ready app by sending an `Intent` with information about the server associated with that app, and letting the Android OS start the cloudlet-ready App that has registered for that particular Intent. From the point of view of the Cloudlet-Ready App, the only modifications required is that it has to be able to handle a particular Intent defined for that app only, and receive information from it.
+
 The following steps are required to enable apps to be started from Cloudlet Client:
-Configuration: The app has to register for an Intent with an action specific for the service they want to connect to, composed of the Service ID plus the suffix ".CLOUDLET_READY_START". For example, the Sphynx Speech Recognition app uses the service with an ID of "edu.cmu.sei.ams.speech_rec_service" package, so the following action should be used: "edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START". The Service ID will be stored inside the Overlay files, so that the Cloudlet Client App knows which intent to launch for each Cloudlet-Ready app.
+
+1. **Configuration:** The app has to register for an Intent with an action specific for the service they want to connect to, composed of the Service ID plus the suffix ".CLOUDLET_READY_START". For example, the Sphynx Speech Recognition app uses the service with an ID of "edu.cmu.sei.ams.speech_rec_service" package, so the following action should be used: "edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START". The Service ID will be stored inside the Overlay files, so that the Cloudlet Client App knows which intent to launch for each Cloudlet-Ready app.
 Registering for a new intent can be done by adding the following Intent Filter to whatever Activity in the app will be the one the app will want to start from when being launched from the Cloudlet Client:
 <intent-filter>
     <action android:name="<service_id>.CLOUDLET_READY_START" />
