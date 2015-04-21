@@ -82,19 +82,23 @@ The following is a simple example of a method `findService` that could be called
          }
      }
 
-# Appendix: Tips for building Gradle Apps
+# Tips for building Gradle Apps
 
-Gradle is the recommended method to set up a Cloudlet-Ready app (though not the only one). The following are tips to use Gradle when creating a Cloudlet-Ready App from scratch.
-Gradle requires a specific file structure to function correctly, that file structure can be seen below:
-<Project Home>
-src
-main
-java (contains java source files)
-res (contains resources, such as Android layouts)
-AndroidManifest.xml
-test
-java (contains test source files •res (contains test resources)
- build.gradle
+[Gradle](https://gradle.org/) is our recommended method to set up a cloudlet-ready app. Here are some tips to use Gradle when creating a cloudlet-ready app.
+
+Gradle requires a specific file structure to function correctly:
+
+    <Project Home>
+        src
+            main
+                java (contains java source files)
+                res (contains resources, such as Android layouts)
+                AndroidManifest.xml
+        test
+            java (contains test source files
+            res (contains test resources)
+        build.gradle
+
 A “build.gradle” file located in the root directory of your project defines your project as a Gradle project. In this file, you import Gradle plugins to add specific tasks and attributes to your project. For example including the Java plugin will allow you to compile Java source files and including the Android plugin will allow you to build an APK (as well as generate the R class, sign the apk, etc).
 Notes about the build.gradle files:
 Many of the files contain “apply plugin: 'maven'”. This plugin allows for two things: a.First, it allows the use of Maven repositories for resolving dependencies. b.Second, it allows Gradle to publish the compiled artifacts to a Maven repository.
