@@ -109,7 +109,8 @@ Notes about the build.gradle files:
 1. Many of the files contain `apply plugin: 'maven'`. This plugin enables two things
     * It allows the use of Maven repositories for resolving dependencies.
     * It allows Gradle to publish the compiled artifacts to a Maven repository.
-The repositories section lists repositories that can be used for dependency resolving. The order should be mavenLocal, Aurora, mavenCenteral. When resolving, this tells maven to look at your local cache, then Aurora, and then finally Maven’s central repository.
+
+2. The repositories section lists repositories that can be used for dependency resolving. The order should be `mavenLocal`, `Aurora`, `mavenCentral`. When resolving, this tells maven to look at your local cache, then Aurora, and then finally Maven’s central repository.
 Some of the examples have “task sourcesJar...”, “task javadocJar...”, and then an “artifacts” tag. Normally, Gradle will only compile your code in to a jar, however when these tags are present Gradle is instructed to compile the source files in to their own jar and the javadocs in to their own jar (resulting in 3 total jar files). This is very useful when publishing the jars to a maven repository.
 Many of the build.gradle files have the “apply plugin: 'android'. This plugin will auto-include the Java and Maven plugins so you do not have to. The Android plugin allows you to use the android {} tag in your build file to specify a number of Android specific properties, such as the target version.a.To use the android tag, the first tag in the build.gradle file must be a buildscript tag that informs Gradle where to locate the android plugin.
  
