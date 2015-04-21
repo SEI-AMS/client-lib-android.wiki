@@ -13,9 +13,7 @@ KD-Cloudlet comprises a total of 7 GitHub projects:
 
 # client-lib-android (Cloudlet Android Library)
 
-A Cloudlet-Ready app is an application that is able to use a service running on a Cloudlet. To the app, this service is composed mainly of an IP adresss and port on which a server for the app is listening. 
-
-A cloudlet-ready app needs to use the Cloudlet Android Library (client-lib-android) to explicitly look for a service on a nearby Cloudlet, and get an IP and port to connect to.
+A Cloudlet-Ready app is an application that is able to use a service running on a Cloudlet. To the app, this service is composed mainly of an IP adresss and port on which a server for the app is listening. A cloudlet-ready app uses the Cloudlet Android Library (client-lib-android) to explicitly look for a service on a nearby Cloudlet, and get an IP and port to connect to.
 
 To use the Cloudlet Android Library add the dependency `edu.cmu.sei.ams.cloudlet:client-lib-android:1.7+`
 
