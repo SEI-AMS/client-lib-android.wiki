@@ -17,7 +17,7 @@ A Cloudlet-Ready app is an application that is able to use a service running on 
 
 To use the Cloudlet Android Library add the dependency `edu.cmu.sei.ams.cloudlet:client-lib-android:1.7+`
 
-# Finding Cloudlets Explicitly
+# Finding Cloudlets
 
 The Cloudlet Android Library provides an Android-specific way of performing the location of a Cloudlet via `AsyncTasks`. The use of `AsyncTasks` is required to do any network connectivity on Android.
 
@@ -39,44 +39,6 @@ The main class for a cloudlet-ready app is the `FindCloudletAndStartService` cla
         }
     }).execute();
 
-# Allowing Cloudlet-Ready Apps to Start from Cloudlet Client
-
-Cloudlet Client is a standalone program that is able to monitor cloudlets, get information from them, and start cloudlet-ready apps. In order to successfully start an app from the Cloudlet Client, the app has to be configured to handle intents properly.
-
-Cloudlet Client communicates with a cloudlet-ready app by sending an `Intent` with information about the server associated with that app, and letting the Android OS start the cloudlet-ready App that has registered for that particular Intent. From the point of view of the Cloudlet-Ready App, the only modifications required is that it has to be able to handle a particular Intent defined for that app only, and receive information from it.
-
-The following steps are required to enable apps to be started from Cloudlet Client:
-
-## Configuration
-
-The app has to register for an `Intent` with an action specific for the service that it wants to connect to, composed of the Service ID plus the suffix `.CLOUDLET_READY_START`. For example, the Sphinx Speech Recognition Test Client app uses the service with the ID `edu.cmu.sei.ams.speech_rec_service` from its package and therefore contains the action `edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START`. The Service ID is stored inside the Overlay files, so that the Cloudlet Client App knows which intent to launch for each cloudlet-ready app.
-
-Registering for a new intent can be done by adding the following `Intent Filter` to the `Activity` in the app that will be started launched from the Cloudlet Client:
-
-    <intent-filter>
-        <action android:name="<service_id>.CLOUDLET_READY_START" />
-        <category android:name="android.intent.category.DEFAULT" />
-    </intent-filter>
-
-For example, for the Sphinx Speech Recognition service the following intent filter should be used:
-
-    <intent-filter>
-        <action android:name="edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START" />
-        <category android:name="android.intent.category.DEFAULT" />
-    </intent-filter>
-
-## Handling the Intent
-
-The cloudlet-ready app has to handle the intent that the Cloudlet Client will send it when starting it. When the cloudlet-ready App is started by the Cloudlet Client, the Intent that starts it will contain extra information about where the cloudlet-ready app Ssrver is located; in particular, its IP address and port. These have to be received by the app in order for it to know where to connect to. The library client-lib-android (1.7.0+) provides a class `ServiceConnectionInfo` which can handle this step. This class has the several methods, as described below. The most important one is `loadFromIntent` which gets the IP and port from an intent, if any, and returns true if it succeeded. The simplest way to call it is to pass `getIntent()` as a parameter. The corresponding getters can then return this information. The `storeInto` and `loadFromPreferences` methods can be used, optionally, to store and load this information from the app's preferences store. 
-
-* `getIpAddress, getPortNumber` Returns the IP and port stored in this object, respectively.
-
-* `boolean loadFromIntent(Intent)` Gets the IP and port from an Intent with the structure described above, and stores them inside this object. It will also remove the extras from the intent to avoid reloading information if the user navigates to another Activity and then back to it.
-
-* `storeIntoPreferences(...)` Optional; stores the IP and port into the given preference fields for this app.
-
-* `loadFromPreferences(...)` Optional; loads the IP and port from the given preference fields fro this app.
- 
 # Example
 The following is a simple example of a method `findService` that could be called by a cloudlet-ready app from its `onResume` method on some specific activity to handle both finding cloudlets and managing cloudlet intents.
  
