@@ -77,12 +77,15 @@ For example, for the Sphinx Speech Recognition service the following intent filt
 
 The cloudlet-ready app has to handle the intent that the Cloudlet Client will send it when starting it. When the cloudlet-ready App is started by the Cloudlet Client, the Intent that starts it will contain extra information about where the cloudlet-ready app Ssrver is located; in particular, its IP address and port. These have to be received by the app in order for it to know where to connect to. The library client-lib-android (1.7.0+) provides a class `ServiceConnectionInfo` which can handle this step. This class has the several methods, as described below. The most important one is `loadFromIntent` which gets the IP and port from an intent, if any, and returns true if it succeeded. The simplest way to call it is to pass `getIntent()` as a parameter. The corresponding getters can then return this information. The `storeInto` and `loadFromPreferences` methods can be used, optionally, to store and load this information from the app's preferences store. 
 
-getIpAddress, getPortNumber: return the IP and port stored in this object, respectively.
-boolean loadFromIntent(Intent): gets the IP and port from an Intent with the structure described above, and stores them inside this object. It will also remove the extras from the intent to avoid re-loading info from them if the user navigates to another Activity and then back to it.
-storeIntoPreferences(...): optional, stores the IP and port into the given preference fields for this app.
-loadFromPreferences(...): optional, loads the IP and port from the given preference fields fro this app.
+* getIpAddress, getPortNumber: return the IP and port stored in this object, respectively.
+
+* boolean loadFromIntent(Intent): gets the IP and port from an Intent with the structure described above, and stores them inside this object. It will also remove the extras from the intent to avoid re-loading info from them if the user navigates to another Activity and then back to it.
+
+* storeIntoPreferences(...): optional, stores the IP and port into the given preference fields for this app.
+
+* loadFromPreferences(...): optional, loads the IP and port from the given preference fields fro this app.
  
-4. Example
+# Example
 The following is a simple example of a method, findService, that could be called by a Cloudlet-Ready App from its onResume method on some specific activity to handle both finding cloudlets and managing cloudlet intents: 
 1
 2
