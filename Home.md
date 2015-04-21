@@ -77,89 +77,59 @@ For example, for the Sphinx Speech Recognition service the following intent filt
 
 The cloudlet-ready app has to handle the intent that the Cloudlet Client will send it when starting it. When the cloudlet-ready App is started by the Cloudlet Client, the Intent that starts it will contain extra information about where the cloudlet-ready app Ssrver is located; in particular, its IP address and port. These have to be received by the app in order for it to know where to connect to. The library client-lib-android (1.7.0+) provides a class `ServiceConnectionInfo` which can handle this step. This class has the several methods, as described below. The most important one is `loadFromIntent` which gets the IP and port from an intent, if any, and returns true if it succeeded. The simplest way to call it is to pass `getIntent()` as a parameter. The corresponding getters can then return this information. The `storeInto` and `loadFromPreferences` methods can be used, optionally, to store and load this information from the app's preferences store. 
 
-* getIpAddress, getPortNumber: return the IP and port stored in this object, respectively.
+* `getIpAddress, getPortNumber` Returns the IP and port stored in this object, respectively.
 
-* boolean loadFromIntent(Intent): gets the IP and port from an Intent with the structure described above, and stores them inside this object. It will also remove the extras from the intent to avoid re-loading info from them if the user navigates to another Activity and then back to it.
+* `boolean loadFromIntent(Intent)` Gets the IP and port from an Intent with the structure described above, and stores them inside this object. It will also remove the extras from the intent to avoid reloading information if the user navigates to another Activity and then back to it.
 
-* storeIntoPreferences(...): optional, stores the IP and port into the given preference fields for this app.
+* `storeIntoPreferences(...)` Optional; stores the IP and port into the given preference fields for this app.
 
-* loadFromPreferences(...): optional, loads the IP and port from the given preference fields fro this app.
+* `loadFromPreferences(...)` Optional; loads the IP and port from the given preference fields fro this app.
  
 # Example
-The following is a simple example of a method, findService, that could be called by a Cloudlet-Ready App from its onResume method on some specific activity to handle both finding cloudlets and managing cloudlet intents: 
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-class SphinxAndroidClientActivity extends Activity {
+The following is a simple example of a method `findService` that could be called by a cloudlet-ready app from its `onResume` method on some specific activity to handle both finding cloudlets and managing cloudlet intents.
  
-    ....
+    class SphinxAndroidClientActivity extends Activity {
+     
+         ....
  
-    private ServiceConnectionInfo connectionInfo = new ServiceConnectionInfo();
+         private ServiceConnectionInfo connectionInfo = new ServiceConnectionInfo();
  
-    protected void findService()
-    {
-        if(this.connectionInfo.loadFromIntent(getIntent()))
-        {
-        // If the IP and port are obtained from the intent, store them also into our internal prefs.
-            this.connectionInfo.storeIntoPreferences(this, getString( R.string.pref_ipaddress),
+         protected void findService()
+         {
+             if(this.connectionInfo.loadFromIntent(getIntent()))
+             {
+                  // If the IP and port are obtained from the intent, store them also into our internal prefs.
+                 this.connectionInfo.storeIntoPreferences(this, getString( R.string.pref_ipaddress),
                     getString( R.string.pref_directory));
-        }
-        else
-        {
-            // Code to get cloudlet
-            new FindCloudletAndStartService(this, this.SERVICE_ID, new CpuBasedRanker(), new CloudletCallback<ServiceVM>() {
-                @Override
-                public void handle(ServiceVM result) {
-                    if (result == null) {
-                        Toast.makeText(SphinxAndroidClientActivity.this, "Failed to locate a cloudlet for this app", Toast.LENGTH_LONG).show();
-                        return;
-                    }
-                    Log.v("FACE", "GOT SERVICE RESULT: " + result.getInstanceId());
-                    Toast.makeText(SphinxAndroidClientActivity.this, "Located a cloudlet to use!", Toast.LENGTH_LONG).show();
-                    connectionInfo.setIpAddress(result.getAddress().getHostAddress());
-                    connectionInfo.setPortNumber(result.getPort());
-                    connectionInfo.storeIntoPreferences(SphinxAndroidClientActivity.this,
+             }
+             else
+             {
+                 // Code to get cloudlet
+                 new FindCloudletAndStartService(this, this.SERVICE_ID, new CpuBasedRanker(), 
+                   new CloudletCallback<ServiceVM>() {
+                     @Override
+                     public void handle(ServiceVM result) {
+                         if (result == null) {
+                             Toast.makeText(SphinxAndroidClientActivity.this, "Failed to locate a 
+                                 cloudlet for this app", Toast.LENGTH_LONG).show();
+                             return;
+                         }
+                         Log.v("SPEECH", "GOT SERVICE RESULT: " + result.getInstanceId());
+                         Toast.makeText(SphinxAndroidClientActivity.this, "Located a cloudlet to use!",   
+                            Toast.LENGTH_LONG).show();
+                         connectionInfo.setIpAddress(result.getAddress().getHostAddress());
+                         connectionInfo.setPortNumber(result.getPort());
+                         connectionInfo.storeIntoPreferences(SphinxAndroidClientActivity.this,
                             SphinxAndroidClientActivity.this.getString(R.string.pref_ipaddress),
                             SphinxAndroidClientActivity.this.getString(R.string.pref_portnumber));
-                }
-            }).execute();
-        }
-    }
-}
-Appendix: Tips for building Gradle Apps
+                     }
+                 }).execute();
+             }
+         }
+     }
+
+# Appendix: Tips for building Gradle Apps
+
 Gradle is the recommended method to set up a Cloudlet-Ready app (though not the only one). The following are tips to use Gradle when creating a Cloudlet-Ready App from scratch.
 Gradle requires a specific file structure to function correctly, that file structure can be seen below:
 <Project Home>
