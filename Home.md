@@ -55,19 +55,28 @@ Cloudlet Client communicates with a cloudlet-ready app by sending an `Intent` wi
 
 The following steps are required to enable apps to be started from Cloudlet Client:
 
-1. **Configuration:** The app has to register for an `Intent` with an action specific for the service that it wants to connect to, composed of the Service ID plus the suffix `.CLOUDLET_READY_START`. For example, the Sphinx Speech Recognition Test Client app uses the service with the ID `edu.cmu.sei.ams.speech_rec_service` from its package and therefore contains the action `edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START`. The Service ID is stored inside the Overlay files, so that the Cloudlet Client App knows which intent to launch for each cloudlet-ready app.
+## Configuration
 
-Registering for a new intent can be done by adding the following Intent Filter to whatever Activity in the app will be the one the app will want to start from when being launched from the Cloudlet Client:
-<intent-filter>
-    <action android:name="<service_id>.CLOUDLET_READY_START" />
-    <category android:name="android.intent.category.DEFAULT" />
-</intent-filter>
-For example, for the Sphynx Speech Recognition service, the following intent filter should be used:
-<intent-filter>
-    <action android:name="edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START" />
-    <category android:name="android.intent.category.DEFAULT" />
-</intent-filter>
-Handling the Intent: the Cloudlet-Ready App has to handle the intent that the Cloudlet Client will send when starting it. When the Cloudlet-Ready App is started by the Cloudlet Client, the Intent that starts it will contain extra information about where the Cloudlet-Ready App Server is located; in particular, its IP address and port. These have to be received by the app in order for it to know where to connect to.The library client-lib-android (1.7.0+) provides a class, ServiceConnectionInfo, which can handle this step. This class has the several methods, described below. The most important one is loadFromIntent, which actually gets the IP and port from an intent, if any, and returns true if it actually got them. The simplest way to call it is to passs "getIntent()" as a parameter. The corresponding getters can then return this information. The storeInto and loadFromPreferences methods can be used, optionally, to store and load this information from the app's preferences store. 
+The app has to register for an `Intent` with an action specific for the service that it wants to connect to, composed of the Service ID plus the suffix `.CLOUDLET_READY_START`. For example, the Sphinx Speech Recognition Test Client app uses the service with the ID `edu.cmu.sei.ams.speech_rec_service` from its package and therefore contains the action `edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START`. The Service ID is stored inside the Overlay files, so that the Cloudlet Client App knows which intent to launch for each cloudlet-ready app.
+
+Registering for a new intent can be done by adding the following `Intent Filter` to the `Activity` in the app that will be started launched from the Cloudlet Client:
+
+    <intent-filter>
+        <action android:name="<service_id>.CLOUDLET_READY_START" />
+        <category android:name="android.intent.category.DEFAULT" />
+    </intent-filter>
+
+For example, for the Sphinx Speech Recognition service the following intent filter should be used:
+
+    <intent-filter>
+        <action android:name="edu.cmu.sei.ams.speech_rec_service.CLOUDLET_READY_START" />
+        <category android:name="android.intent.category.DEFAULT" />
+    </intent-filter>
+
+## Handling the Intent
+
+The cloudlet-ready app has to handle the intent that the Cloudlet Client will send it when starting it. When the cloudlet-ready App is started by the Cloudlet Client, the Intent that starts it will contain extra information about where the cloudlet-ready app Ssrver is located; in particular, its IP address and port. These have to be received by the app in order for it to know where to connect to. The library client-lib-android (1.7.0+) provides a class `ServiceConnectionInfo` which can handle this step. This class has the several methods, as described below. The most important one is `loadFromIntent` which gets the IP and port from an intent, if any, and returns true if it succeeded. The simplest way to call it is to pass `getIntent()` as a parameter. The corresponding getters can then return this information. The `storeInto` and `loadFromPreferences` methods can be used, optionally, to store and load this information from the app's preferences store. 
+
 getIpAddress, getPortNumber: return the IP and port stored in this object, respectively.
 boolean loadFromIntent(Intent): gets the IP and port from an Intent with the structure described above, and stores them inside this object. It will also remove the extras from the intent to avoid re-loading info from them if the user navigates to another Activity and then back to it.
 storeIntoPreferences(...): optional, stores the IP and port into the given preference fields for this app.
