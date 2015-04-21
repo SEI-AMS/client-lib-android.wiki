@@ -52,14 +52,17 @@ The following is a simple example of a method `findService` that could be called
          {
              if(this.connectionInfo.loadFromIntent(getIntent()))
              {
-                  // If the IP and port are obtained from the intent, store them also into our internal prefs.
-                 this.connectionInfo.storeIntoPreferences(this, getString( R.string.pref_ipaddress),
+                  // If the IP and port are obtained from the intent, store them 
+                  // also into our internal prefs.
+                 this.connectionInfo.storeIntoPreferences(this, 
+                    getString(R.string.pref_ipaddress),
                     getString( R.string.pref_directory));
              }
              else
              {
                  // Code to get cloudlet
-                 new FindCloudletAndStartService(this, this.SERVICE_ID, new CpuBasedRanker(), 
+                 new FindCloudletAndStartService(this, this.SERVICE_ID, 
+                   new CpuBasedRanker(), 
                    new CloudletCallback<ServiceVM>() {
                      @Override
                      public void handle(ServiceVM result) {
