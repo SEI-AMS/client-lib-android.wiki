@@ -11,6 +11,8 @@ KD-Cloudlet comprises a total of 7 GitHub projects:
 - [speech-server](https://github.com/SEI-AMS/speech-server) (Test server: Speech Recognition Server based on [Sphinx](http://cmusphinx.sourceforge.net/))
 - [speech-android](https://github.com/SEI-AMS/speech-android) (Test client: Speech Recognition Client)
 
+[Release Information](https://github.com/SEI-AMS/pycloud/wiki/Release-Information)
+
 # client-lib-android (Cloudlet Android Library)
 
 A Cloudlet-Ready app is an application that is able to use a service running on a Cloudlet. To the app, this service is composed mainly of an IP adresss and port on which a server for the app is listening. A cloudlet-ready app uses the Cloudlet Android Library (client-lib-android) to explicitly look for a service on a nearby Cloudlet, and get an IP and port to connect to.
